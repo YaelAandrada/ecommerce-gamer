@@ -40,10 +40,11 @@ const Navbar = ({ user, onLoginClick, onRegisterClick, onLogout }) => {
 
         {/* Logo */}
         <div className="flex items-center space-x-3">
+          
+          <Link to="/" className="text-xl font-bold flex items-center space-x-2 gap-3">
           <div className="bg-blue-500 w-8 h-8 rounded-lg flex items-center justify-center">
             🎮
           </div>
-          <Link to="/" className="text-xl font-bold">
             NeonByte
           </Link>
         </div>
@@ -96,7 +97,7 @@ const Navbar = ({ user, onLoginClick, onRegisterClick, onLogout }) => {
       </div>
       <div>
       
-<Link 
+{/* <Link 
   to="/panel" 
   style={{
     padding: '0.5rem 1rem',
@@ -108,7 +109,7 @@ const Navbar = ({ user, onLoginClick, onRegisterClick, onLogout }) => {
   }}
 >
 
-</Link>
+</Link> */}
       </div>
 
       <CartModal

@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api";
+const API_URL = "http://localhost:3000/api";
 
 const getAuthHeaders = () => {
   const token = localStorage.getItem("token");
@@ -94,12 +94,12 @@ export const registerAPI = async (newUser) => {
 };
 
 // LOGIN
-export const loginAPI = async (emailOrUsername, password) => {
+export const loginAPI = async (email, password) => {
   try {
     const res = await fetch(`${API_URL}/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ emailOrUsername, password }),
+      body: JSON.stringify({ email, password }),
     });
     const data = await res.json();
     if (!res.ok) return null;
@@ -134,3 +134,5 @@ export const editarUsuarioAPI = async (usuario, id) => {
     return null;
   }
 };
+
+//Ir administración y solicitar una negativa de afiliacion
