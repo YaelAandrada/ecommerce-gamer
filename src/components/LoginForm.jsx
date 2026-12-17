@@ -23,21 +23,18 @@ function LoginForm({ onLogin }) {
         return;
       }
 
-      // Guardamos token y usuario
-      localStorage.setItem("token", response.token);
-      localStorage.setItem("user", JSON.stringify(response));
-
       // Llamamos a la función que viene de App.jsx
       onLogin(response, response.token);
 
       toast.success("¡Bienvenido!");
 
-      if (response.role === "admin") {
+      if (response.user.role === "admin") {
         navigate("/admin");
       } else {
         navigate("/home");
       }
     } catch (error) {
+      console.log(error)
       toast.error("Error al iniciar sesión");
     }
   };

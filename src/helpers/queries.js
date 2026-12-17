@@ -94,12 +94,12 @@ export const registerAPI = async (newUser) => {
 };
 
 // LOGIN
-export const loginAPI = async (email, password) => {
+export const loginAPI = async (emailOrUsername, password) => {
   try {
     const res = await fetch(`${API_URL}/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ emailOrUsername, password }),
     });
     const data = await res.json();
     if (!res.ok) return null;

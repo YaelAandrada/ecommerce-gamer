@@ -111,6 +111,7 @@ export const loginUser = async (data) => {
     return result;
   } catch (error) {
     console.error(error);
+    console.log(error);
     return { error: error.message };
   }
 };

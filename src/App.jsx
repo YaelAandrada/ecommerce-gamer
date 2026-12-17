@@ -55,7 +55,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/categorias" element={<Categories />} />
         <Route path="/nosotros" element={<About />} />
-        <Route path="/login" element={<Login onLogin={handleLogin} />} />
+        <Route path="/login" element={<Login setUser={setUser} />} />
         <Route path="/register" element={<Register onRegister={handleLogin} />} />
         <Route path="/juegos/:id" element={<GameDetalles />} /> {/* ✅ Nueva ruta */}
 

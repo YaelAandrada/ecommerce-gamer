@@ -4,12 +4,10 @@ import GoogleLoginButton from '../components/GoogleLoginButton';
 import AuthLayout from '../components/AuthLayout'; // Asegurate que esté en esta ruta
 
 function Login({ setUser }) {
-  const navigate = useNavigate();
-
-  const handleLogin = (userData) => {
+  const handleLogin = (userData, token) => {
+    localStorage.setItem('token', token);
     localStorage.setItem('user', JSON.stringify(userData));
     setUser(userData);
-    navigate('/home');
   };
 
   return (
